@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indústria 4.0 - Infográfico Circular</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #89CFF0 0%, #B4D4E1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .infographic {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            flex-shrink: 0;
+        }
+
+        .circle-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .segment {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .segment:hover {
+            opacity: 0.8;
+            filter: brightness(1.1);
+        }
+
+        .segment-text {
+            pointer-events: none;
+        }
+
+        .center-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #e2a31a 0%, #d88c13 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 8px solid white;
+            z-index: 10;
+        }
+
+        .center-icon i {
+            font-size: 4.5rem;
+            color: white;
+        }
+
+        .title-section {
+            text-align: left;
+            color: rgb(17, 16, 16);
+            width: 400px;
+            flex-shrink: 0;
+            position: absolute;
+            right: 0;
+        }
+
+        .title-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.2;
+            transition: opacity 0.3s ease;
+        }
+
+        .title-section p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .title-section.hidden {
+            opacity: 0;
+        }
+
+        .info-section {
+            text-align: left;
+            color: rgb(14, 13, 13);
+            width: 450px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            flex-shrink: 0;
+            position: absolute;
+            right: 0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .info-section::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .info-section::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .info-section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        .info-section.show {
+            opacity: 1;
+        }
+
+        .info-section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: rgb(15, 14, 14);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .info-section p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgb(15, 14, 14);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            margin-bottom: 0.8rem;
+        }
+
+        .info-section strong {
+            color: #0a1f8b;
+        }
+
+        .clouds {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(214, 208, 208, 0.8);
+            border-radius: 100px;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 120px;
+            height: 50px;
+            bottom: 50px;
+            left: 10%;
+        }
+
+        .cloud1::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud1::after {
+            width: 80px;
+            height: 50px;
+            top: -20px;
+            right: 20px;
+        }
+
+        .cloud2 {
+            width: 150px;
+            height: 60px;
+            bottom: 30px;
+            right: 15%;
+        }
+
+        .cloud2::before {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 30px;
+        }
+
+        .cloud2::after {
+            width: 90px;
+            height: 60px;
+            top: -25px;
+            right: 25px;
+        }
+
+        .cloud3 {
+            width: 100px;
+            height: 40px;
+            bottom: 80px;
+            left: 40%;
+        }
+
+        .cloud3::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 15px;
+        }
+
+        .cloud3::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 15px;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .title-section, .info-section {
+                position: static;
+                margin-top: 2rem;
+            }
+
+            .title-section h1 {
+                font-size: 3rem;
+            }
+
+            .infographic {
+                width: 500px;
+                height: 500px;
+            }
+
+            .center-icon {
+                width: 160px;
+                height: 160px;
+            }
+
+            .center-icon i {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .infographic {
+                width: 400px;
+                height: 400px;
+            }
+
+            .center-icon {
+                width: 120px;
+                height: 120px;
+            }
+
+            .center-icon i {
+                font-size: 3rem;
+            }
+
+            .title-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .info-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="infographic" id="infographic">
+            <svg class="circle-svg" viewBox="0 0 400 400" id="circleSvg">
+            </svg>
+            <div class="center-icon">
+                <i class="fas fa-industry"></i>
+            </div>
+        </div>
+
+        <div class="title-section" id="titleSection">
+            <h1>Indústria 4.0</h1>
+            <p>Quarta Revolução Industrial</p>
+        </div>
+
+        <div class="info-section" id="infoSection">
+            <h2 id="infoTitle"></h2>
+            <div id="infoDescription"></div>
+        </div>
+    </div>
+
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <script>
+        const segmentos = [
+            {
+                titulo: "01",
+                subtitulo: "Conceito",
+                descricao: `<p><strong>Definição:</strong> A Indústria 4.0, também conhecida como Quarta Revolução Industrial, representa uma transformação abrangente nos processos produtivos, marcada pela fusão de tecnologias digitais, físicas e biológicas.</p>
+                <p><strong>Objetivo:</strong> Alcançar maior grau de automação e uso de tecnologias digitais, recorrendo à inteligência artificial e big data, para tornar a produção mais ágil, econômica e autônoma.</p>
+                <p><strong>Origem:</strong> Emergiu na Alemanha em 2011 como projeto estratégico do governo, fundamentada na revolução digital e intensa digitalização das informações.</p>`,
+                cor: "#00CED1"
+            },
+            {
+                titulo: "02",
+                subtitulo: "Revoluções",
+                descricao: `<p><strong>1ª Revolução:</strong> Mecanização (máquinas a vapor e energia hidráulica).</p>
+                <p><strong>2ª Revolução:</strong> Produção em massa (eletricidade e linhas de montagem).</p>
+                <p><strong>3ª Revolução:</strong> Automação (eletrônica, TI e máquinas automatizadas trabalhando sozinhas, sem comunicação entre si).</p>
+                <p><strong>4ª Revolução:</strong> Digitalização total (máquinas, produtos e sistemas conversam em tempo real, com produção que se ajusta automaticamente).</p>`,
+                cor: "#00BFFF"
+            },
+            {
+                titulo: "03",
+                subtitulo: "Smart Factories",
+                descricao: `<p><strong>Fábricas Inteligentes:</strong> Objetivo central da Indústria 4.0 é criar ambientes produtivos onde tudo é flexível e adaptado rapidamente às necessidades do cliente.</p>
+                <p><strong>Características:</strong> Baseiam-se na conectividade IoT e IoS, gerenciando sistemas complexos que integram máquinas e humanos em uma rede colaborativa.</p>
+                <p><strong>Benefícios:</strong> Melhoria contínua em eficiência, segurança, produtividade e retorno sobre investimento.</p>`,
+                cor: "#1E90FF"
+            },
+            {
+                titulo: "04",
+                subtitulo: "IoT",
+                descricao: `<p><strong>Internet das Coisas:</strong> Os "olhos e ouvidos" da fábrica. Conecta dispositivos e sensores pela internet.</p>
+                <p><strong>Função:</strong> Possibilita análise de dados em tempo real e automação de processos. Sensores monitoram desempenho das máquinas.</p>
+                <p><strong>Aplicação:</strong> Manutenção preditiva, identificando problemas antes que causem paradas na produção.</p>`,
+                cor: "#8B0000"
+            },
+            {
+                titulo: "05",
+                subtitulo: "IA & Big Data",
+                descricao: `<p><strong>Big Data:</strong> Coleta e armazena grandes volumes de dados de múltiplas fontes para análise profunda.</p>
+                <p><strong>Inteligência Artificial:</strong> O "cérebro" da fábrica. Analisa os dados coletados para otimizar processos e tomar decisões.</p>
+                <p><strong>Resultado:</strong> Criação de produtos e serviços personalizados baseados em tendências de mercado, gestão algorítmica do trabalho e otimização contínua.</p>`,
+                cor: "#FF6347"
+            },
+            {
+                titulo: "06",
+                subtitulo: "Cloud",
+                descricao: `<p><strong>Computação em Nuvem:</strong> Dados e softwares armazenados e processados remotamente, acessíveis de qualquer lugar.</p>
+                <p><strong>Vantagem:</strong> Fornece infraestrutura virtual para integrar dispositivos de monitoramento e análise.</p>
+                <p><strong>Benefício:</strong> Otimiza velocidade de processamento e permite compartilhamento de dados entre diferentes pontos da produção e da cadeia de suprimentos.</p>`,
+                cor: "#FF8C00"
+            },
+            {
+                titulo: "07",
+                subtitulo: "Robótica",
+                descricao: `<p><strong>Robôs Autônomos:</strong> Operam sem supervisão humana, utilizando IA para realizar tarefas complexas.</p>
+                <p><strong>Cobots (Robôs Colaborativos):</strong> Trabalham ao lado de humanos em segurança, auxiliando em tarefas pesadas e repetitivas.</p>
+                <p><strong>Impacto:</strong> Aumentam produtividade, segurança e permitem que humanos foquem em atividades mais estratégicas.</p>`,
+                cor: "#FFD700"
+            },
+            {
+                titulo: "08",
+                subtitulo: "CPS",
+                descricao: `<p><strong>Sistemas Ciberfísicos:</strong> União do mundo físico (máquinas, equipamentos) com o mundo virtual (software, dados, redes).</p>
+                <p><strong>Funcionamento:</strong> Integram objetos físicos e seus modelos digitais, representados em redes, com serviços baseados nos dados disponíveis.</p>
+                <p><strong>Resultado:</strong> Operações mais eficientes, conectadas em tempo real, com monitoramento e controle integrados.</p>`,
+                cor: "#32CD32"
+            },
+            {
+                titulo: "09",
+                subtitulo: "Impressão 3D",
+                descricao: `<p><strong>Manufatura Aditiva:</strong> Cria peças sob medida rapidamente, adicionando material camada por camada.</p>
+                <p><strong>Diferencial:</strong> Contrasta com manufatura subtrativa (que remove material). Permite produção de pequenos lotes customizados.</p>
+                <p><strong>Vantagem:</strong> Redução de desperdício, prototipagem rápida e fabricação descentralizada de peças complexas.</p>`,
+                cor: "#20B2AA"
+            },
+            {
+                titulo: "10",
+                subtitulo: "Simulação",
+                descricao: `<p><strong>Gêmeos Digitais:</strong> Combina mundo físico e virtual, criando réplicas digitais de processos, máquinas ou fábricas inteiras.</p>
+                <p><strong>Função:</strong> Permite testar mudanças, prever problemas e otimizar processos antes de implementar no mundo real.</p>
+                <p><strong>Benefício:</strong> Reduz custos com testes físicos, minimiza erros e acelera inovação.</p>`,
+                cor: "#9370DB"
+            },
+            {
+                titulo: "11",
+                subtitulo: "Cibersegurança",
+                descricao: `<p><strong>Proteção Digital:</strong> Vital para proteger dados e sistemas contra ameaças cibernéticas em ambientes altamente conectados.</p>
+                <p><strong>Desafio:</strong> Com o aumento de dispositivos conectados, é necessário desenvolver novos mecanismos de proteção robustos.</p>
+                <p><strong>Importância:</strong> Garante continuidade operacional, protege propriedade intelectual e dados sensíveis de clientes e processos.</p>`,
+                cor: "#FF1493"
+            },
+            {
+                titulo: "12",
+                subtitulo: "Integração",
+                descricao: `<p><strong>Integração Horizontal:</strong> Conecta diferentes empresas e parceiros na cadeia de valor.</p>
+                <p><strong>Integração Vertical:</strong> Conecta diferentes níveis hierárquicos dentro da mesma empresa (chão de fábrica até gestão).</p>
+                <p><strong>Internet de Serviços (IoS):</strong> Utiliza internet para possibilitar oferta e demanda de serviços.</p>
+                <p><strong>Resultado:</strong> Ambiente físico-cibernético totalmente integrado e colaborativo.</p>`,
+                cor: "#4B0082"
+            }
+        ];
+
+        const svg = document.getElementById('circleSvg');
+        const titleSection = document.getElementById('titleSection');
+        const infoSection = document.getElementById('infoSection');
+        const infoTitle = document.getElementById('infoTitle');
+        const infoDescription = document.getElementById('infoDescription');
+        const centerX = 200;
+        const centerY = 200;
+        const radius = 190;
+        const innerRadius = 90;
+        const totalSegments = segmentos.length;
+        const anglePerSegment = (2 * Math.PI) / totalSegments;
+
+        function polarToCartesian(centerX, centerY, radius, angleInRadians) {
+            return {
+                x: centerX + radius * Math.cos(angleInRadians),
+                y: centerY + radius * Math.sin(angleInRadians)
+            };
+        }
+
+        function createSegmentPath(startAngle, endAngle, outerR, innerR) {
+            const start = polarToCartesian(centerX, centerY, outerR, startAngle);
+            const end = polarToCartesian(centerX, centerY, outerR, endAngle);
+            const startInner = polarToCartesian(centerX, centerY, innerR, endAngle);
+            const endInner = polarToCartesian(centerX, centerY, innerR, startAngle);
+
+            const largeArcFlag = endAngle - startAngle <= Math.PI ? "0" : "1";
+
+            const d = [
+                "M", start.x, start.y,
+                "A", outerR, outerR, 0, largeArcFlag, 1, end.x, end.y,
+                "L", startInner.x, startInner.y,
+                "A", innerR, innerR, 0, largeArcFlag, 0, endInner.x, endInner.y,
+                "Z"
+            ].join(" ");
+
+            return d;
+        }
+
+        segmentos.forEach((seg, index) => {
+            const startAngle = index * anglePerSegment;
+            const endAngle = startAngle + anglePerSegment;
+            const midAngle = startAngle + anglePerSegment / 2;
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', createSegmentPath(startAngle, endAngle, radius, innerRadius));
+            path.setAttribute('fill', seg.cor);
+            path.setAttribute('stroke', 'white');
+            path.setAttribute('stroke-width', '3');
+            path.classList.add('segment');
+
+            path.addEventListener('mouseenter', (e) => {
+                titleSection.classList.add('hidden');
+                infoSection.classList.add('show');
+                infoTitle.textContent = seg.titulo + ' - ' + seg.subtitulo;
+                infoDescription.innerHTML = seg.descricao;
+            });
+
+            path.addEventListener('mouseleave', () => {
+                titleSection.classList.remove('hidden');
+                infoSection.classList.remove('show');
+            });
+
+            svg.appendChild(path);
+
+            const textRadius = (radius + innerRadius) / 2;
+            const textPos = polarToCartesian(centerX, centerY, textRadius, midAngle);
+
+            // Rotaciona o texto 90 graus para a direita
+            let textAngle = 90;
+
+            const textNum = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            textNum.setAttribute('x', textPos.x);
+            textNum.setAttribute('y', textPos.y - 8);
+            textNum.setAttribute('text-anchor', 'middle');
+            textNum.setAttribute('fill', 'white');
+            textNum.setAttribute('font-size', '20');
+            textNum.setAttribute('font-weight', 'bold');
+            textNum.setAttribute('transform', `rotate(${textAngle}, ${textPos.x}, ${textPos.y})`);
+            textNum.classList.add('segment-text');
+            textNum.textContent = seg.titulo;
+            svg.appendChild(textNum);
+
+            const textSub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            textSub.setAttribute('x', textPos.x);
+            textSub.setAttribute('y', textPos.y + 10);
+            textSub.setAttribute('text-anchor', 'middle');
+            textSub.setAttribute('fill', 'white');
+            textSub.setAttribute('font-size', '13');
+            textSub.setAttribute('font-weight', 'bold');
+            textSub.setAttribute('transform', `rotate(${textAngle}, ${textPos.x}, ${textPos.y})`);
+            textSub.classList.add('segment-text');
+            textSub.textContent = seg.subtitulo;
+            svg.appendChild(textSub);
+        });
+    </script>
+</body>
+</html>
